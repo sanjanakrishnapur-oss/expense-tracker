@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Smart Expense Tracker</h1>
+            <p>PERSONAL FINANCE DASHBOARD</p>
+        </header>
+
+        <section class="summary">
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 id="totalExpenses">₹0.00</h2>
+            </div>
+            <div class="card">
+                <h3>Transactions</h3>
+                <h2 id="transactionCount">0</h2>
+            </div>
+            <div class="card">
+                <h3>Total Income</h3>
+                <h2 id="totalIncome">₹0.00</h2>
+            </div>
+            <div class="card">
+                <h3>Balance</h3>
+                <h2 id="balance">₹0.00</h2>
+            </div>
+        </section>
+
+        <section class="forms">
+            <div class="form-card">
+                <h2>Add New Expense</h2>
+                <form id="expenseForm">
+                    <input type="number" id="expenseAmount"
+                        placeholder="Amount (₹)" min="0.01" step="0.01" required>
+
+                    <select id="expenseCategory" required>
+                        <option value="">Select Category</option>
+                        <option>Food</option>
+                        <option>Travel</option>
+                        <option>Shopping</option>
+                        <option>Education</option>
+                        <option>Other</option>
+                    </select>
+
+                    <input type="text" id="expenseDescription"
+                        placeholder="Description" required>
+
+                    <button type="submit">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <h2>Add New Income</h2>
+                <form id="incomeForm">
+                    <input type="number" id="incomeAmount"
+                        placeholder="Amount (₹)" min="0.01" step="0.01" required>
+
+                    <select id="incomeCategory" required>
+                        <option value="">Select Category</option>
+                        <option>Salary</option>
+                        <option>Scholarship</option>
+                        <option>Pocket Money</option>
+                        <option>Other Income</option>
+                    </select>
+
+                    <input type="text" id="incomeDescription"
+                        placeholder="Description" required>
+
+                    <button type="submit">Add Income</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="transactions">
+            <h2>Recent Transactions</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
